@@ -288,9 +288,9 @@ function timeSeries(c,v){
     list.forEach(function(it,k){var y=it[1].slice(0,4);if(!/^[0-9]{4}$/.test(y))return;var dec=y.slice(0,3);if(seen[dec])return;seen[dec]=1;var x=(k+.5)/list.length*100;if(x-lastX<9)return;lastX=x;var sp=el('span',null,y);sp.style.cssText='position:absolute;top:3px;left:'+x+'%;transform:translateX('+(x<4?'-30%':'-50%')+')';lab.appendChild(sp)});
     strip.appendChild(lab);
   }
-  function show(i){idx=(i+list.length)%list.length;var it=list[idx];im.src='ts/'+it[0];im.alt=v.name+' '+dTxt(it[1])+' 위성영상';rg.value=idx;var dd=it[1];if(/^[0-9]{4}/.test(dd)){yy.textContent=dd.slice(0,4)+'년';ym.textContent=KN[it[2]]}else if(dd==='google'){yy.textContent='2026년';ym.textContent='최신 영상 · 촬영일 미상'}else{yy.textContent='연도 미상';ym.textContent=KN[it[2]]}cap.textContent=v.name+' · '+dTxt(it[1]);sub.textContent=kTxt(it[2],c)+' · '+(idx+1)+' / '+list.length;
+  function show(i){idx=(i+list.length)%list.length;var it=list[idx];im.src=''+it[0];im.alt=v.name+' '+dTxt(it[1])+' 위성영상';rg.value=idx;var dd=it[1];if(/^[0-9]{4}/.test(dd)){yy.textContent=dd.slice(0,4)+'년';ym.textContent=KN[it[2]]}else if(dd==='google'){yy.textContent='2026년';ym.textContent='최신 영상 · 촬영일 미상'}else{yy.textContent='연도 미상';ym.textContent=KN[it[2]]}cap.textContent=v.name+' · '+dTxt(it[1]);sub.textContent=kTxt(it[2],c)+' · '+(idx+1)+' / '+list.length;
     tk.forEach(function(b,k){b.style.outline=k===idx?'2px solid var(--ink)':'none';b.style.outlineOffset='1px';b.style.opacity=k===idx?'1':'.6'});
-    var nx=list[(idx+1)%list.length];(new Image()).src='ts/'+nx[0]}
+    var nx=list[(idx+1)%list.length];(new Image()).src=''+nx[0]}
   function setF(f){flt=f;var cur=list[idx];list=f==='all'?ALL:ALL.filter(function(x){return x[2]===f});var ni=list.indexOf(cur);
     if(ni<0){var ai=ALL.indexOf(cur),bd=1e9;ni=0;list.forEach(function(x,k){var d=Math.abs(ALL.indexOf(x)-ai);if(d<bd){bd=d;ni=k}})}
     for(var k in fb)fb[k].setAttribute('aria-pressed',String(k===f));build();show(ni)}
