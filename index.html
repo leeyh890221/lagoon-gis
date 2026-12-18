@@ -403,6 +403,8 @@ function render(){
   if(timer){clearInterval(timer);timer=null}
   tabs();var m=$('main');m.textContent='';
   if(st.sel==='all')viewAll(m);else viewLake(m,CODE[st.sel]);
+  var mode=new URLSearchParams(location.search).get('m');
+  if(mode){var kids=[].slice.call(m.children),cut=-1;kids.forEach(function(k,i){var h=k.querySelector('h2');if(cut<0&&h&&h.textContent.indexOf('수질 생태계')>=0)cut=i});if(cut>=0)kids.forEach(function(k,i){if((mode==='land'&&i>=cut)||(mode==='water'&&i<cut))k.remove()})}
 }
 function fromHash(){var h=location.hash.slice(1);var n=(h==='all'||CODE[h])?h:'all';if(n!==st.sel){st.sel=n;st.kind='전체'}}
 window.addEventListener('hashchange',function(){fromHash();render();window.scrollTo(0,0)});
