@@ -411,5 +411,6 @@ window.addEventListener('hashchange',function(){fromHash();render();window.scrol
 fetch('ts.json').then(function(r){return r.json()}).then(function(j){TS=j}).catch(function(){TS=null}).then(function(){fromHash();render()});
 })();
 </script>
+<script>(function(){function send(){try{var w=document.querySelector('.wrap')||document.body;var h=Math.ceil(w.getBoundingClientRect().bottom+window.pageYOffset);parent.postMessage({lagoonH:h},'*');}catch(e){}}window.addEventListener('load',send);window.addEventListener('resize',send);window.addEventListener('hashchange',function(){setTimeout(send,300)});setInterval(send,700);})();</script>
 </body>
 </html>
